@@ -17,4 +17,4 @@ jobs:
           [ $F -gt 0 ] && sleep $F
           T=$(gh api "repos/$GH_REPO/releases" --jq '[.[] | select(.draft)][0].id // empty')
           if [ -n "$T" ]; then gh api -X PATCH "repos/$GH_REPO/releases/$T" -F draft=false -f make_latest=true --jq .html_url; fi
-          for f in CodeQuest-Instalador-1.1.0.exe CodeQuest-Mac-1.1.0.dmg; do curl -sfIL -o /dev/null "https://github.com/$GH_REPO/releases/latest/download/$f" && echo "Disponible: $f"; done
+          for f in CodeQuest-Instalador-1.1.0.exe CodeQuest-Mac-1.1.0.dmg CodeQuest-Ubuntu-1.1.0.tar.gz; do curl -sfIL -o /dev/null "https://github.com/$GH_REPO/releases/latest/download/$f" && echo "Disponible: $f"; done
